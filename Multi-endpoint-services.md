@@ -9,7 +9,7 @@ To be able to support failover and HA capable services, we need to be able to su
 
 Service would just retain
 
-*name
+* name
 
 There would be a new structure, name TBD (endpoint, terminator, egressPoint), which would have the following attributes
 
