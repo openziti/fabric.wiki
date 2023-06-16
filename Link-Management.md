@@ -1,0 +1,32 @@
+How do we decide how to form links between routers?
+
+Each router can specify link listeners and link dialers. 
+
+## Link Listeners
+
+Each listener has the following relevant properties:
+
+* binding - specifies which framework will implement the listener. Currently only `transport` is supported.
+* bind address - specifies which interface or interfaces to bind to, as well as what protocol to use
+   * Example: tls:0.0.0.0:443 
+* advertise address - Lets other routers know where to reach this listener
+* groups - provides a way to limit which dialers should dial this listener. Only dialers which have a group in common should try to dial this listener
+    * optional - If no groups are provided then the listener will be placed in the `default` group.
+* localBinding - Not used while binding, rather indicates that a listener is on the same interface as a dialer. This lets us compare incoming links to dialed links and determine if they are on the same interface.
+
+## Link Dialers
+
+Each dialer has the following relevant properties
+
+* binding - indicates which framework will implement the dialer. Currently only `transport` is supported.
+* localBinding - specifies which network interface should be used to dial. If not specified, the default interface will be used
+* groups - specifies which listeners can be dialed. Only listeners which share a group with the dialer can be dialed.
+    * optional - If no groups are provided then the dialer will be placed in the default group.
+
+## Duplicate Links
+
+We generally only want a limited set of links. Links are equivalent if they meet the following criteria:
+
+1. They have the same routers as endpoints
+2. They use the same protocol
+3. They are on the same interface
